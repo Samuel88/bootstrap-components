@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <!-- Metadati essenziali per la pagina -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accordion - Bootstrap 5.3</title>
+
+    <!-- Bootstrap 5.3 CSS da CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- File CSS personalizzato -->
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar di navigazione -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Bootstrap Guida</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="navbar.html">Navbar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="button.html">Button</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="accordion.html">Accordion</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="utilities.html">Utilities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="icons.html">Icons</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenuto principale -->
+    <div class="container my-5">
+
+        <!-- Intestazione della pagina -->
+        <h1 class="mb-4">Componente Accordion</h1>
+
+        <p class="lead">
+            L'<strong>Accordion</strong> è un componente che permette di organizzare contenuti in pannelli espandibili.
+            Un pannello alla volta può essere aperto, mentre gli altri si chiudono automaticamente.
+        </p>
+
+        <!-- Sezione: Cos'è un Accordion -->
+        <section class="mb-5">
+            <h2 class="mb-3">Cos'è un Accordion?</h2>
+            <p>
+                Un accordion è perfetto per risparmiare spazio quando hai molti contenuti da mostrare.
+                L'utente può cliccare su un'intestazione per aprire o chiudere un pannello.
+            </p>
+            <div class="alert alert-info">
+                <strong>Utile per:</strong> FAQ (domande frequenti), menu di navigazione, descrizioni di prodotti,
+                e qualsiasi contenuto che vuoi nascondere finché l'utente non lo richiede.
+            </div>
+        </section>
+
+        <!-- Sezione: Esempio Pratico -->
+        <section class="mb-5">
+            <h2 class="mb-3">Esempio Pratico</h2>
+            <p>Prova a cliccare sulle intestazioni qui sotto per aprire e chiudere i pannelli:</p>
+
+            <!--
+                ACCORDION - Struttura completa
+                Ogni accordion ha bisogno di:
+                1. Un container con classe 'accordion' e un ID univoco
+                2. Uno o più 'accordion-item' (pannelli)
+                3. Ogni item contiene header e body
+            -->
+
+            <!-- Container principale dell'accordion con ID univoco -->
+            <div class="accordion" id="accordionExample">
+
+                <!-- PRIMO PANNELLO -->
+                <div class="accordion-item">
+                    <!--
+                        HEADER del pannello (la parte cliccabile)
+                        Contiene un bottone che controlla l'apertura/chiusura
+                    -->
+                    <h2 class="accordion-header" id="headingOne">
+                        <!--
+                            Bottone dell'header
+                            - 'data-bs-toggle="collapse"' attiva il meccanismo di apertura/chiusura
+                            - 'data-bs-target' indica quale pannello controllare (usa l'ID del collapse)
+                        -->
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                            Cos'è Bootstrap?
+                        </button>
+                    </h2>
+
+                    <!--
+                        BODY del pannello (il contenuto che si espande)
+                        - ID univoco che corrisponde al 'data-bs-target' del bottone
+                        - 'accordion-collapse collapse' rende il contenuto nascondibile
+                        - 'show' lo rende visibile di default (opzionale)
+                    -->
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            Bootstrap è un framework CSS open-source che fornisce componenti pronti all'uso
+                            per creare siti web responsive. È stato sviluppato da Twitter e oggi è uno degli
+                            strumenti più usati dagli sviluppatori web in tutto il mondo.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECONDO PANNELLO -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                            Perché usare Bootstrap?
+                        </button>
+                    </h2>
+                    <!--
+                        Nota: questo pannello NON ha 'show', quindi è chiuso di default
+                        'collapsed' sul bottone indica che il pannello inizia chiuso
+                    -->
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            Bootstrap ti permette di:
+                            <ul class="mb-0">
+                                <li>Creare siti responsive in poco tempo</li>
+                                <li>Usare componenti già pronti e testati</li>
+                                <li>Avere uno stile professionale senza scrivere molto CSS</li>
+                                <li>Garantire compatibilità con tutti i browser moderni</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TERZO PANNELLO -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                            Come si impara Bootstrap?
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            Per imparare Bootstrap:
+                            <ol class="mb-0">
+                                <li>Studia i componenti base (come navbar, button, accordion)</li>
+                                <li>Pratica modificando gli esempi</li>
+                                <li>Consulta la documentazione ufficiale di Bootstrap</li>
+                                <li>Crea piccoli progetti per mettere in pratica quello che impari</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUARTO PANNELLO -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                            Bootstrap è gratuito?
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            Sì! Bootstrap è completamente gratuito e open-source. Puoi usarlo in qualsiasi progetto,
+                            personale o commerciale, senza pagare nulla. È rilasciato sotto licenza MIT.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sezione: Struttura del codice -->
+        <section class="mb-5">
+            <h2 class="mb-3">Struttura del Codice</h2>
+
+            <h4 class="mt-4">1. Container dell'Accordion</h4>
+            <div class="code-example">
+                <code>&lt;div class="accordion" id="accordionExample"&gt;</code>
+            </div>
+            <p>Il container principale con classe <code>accordion</code> e un ID univoco.</p>
+
+            <h4 class="mt-4">2. Item dell'Accordion (singolo pannello)</h4>
+            <div class="code-example">
+                <code>&lt;div class="accordion-item"&gt;</code>
+            </div>
+            <p>Ogni pannello è un <code>accordion-item</code>.</p>
+
+            <h4 class="mt-4">3. Header (intestazione cliccabile)</h4>
+            <div class="code-example">
+                <code>&lt;h2 class="accordion-header"&gt;<br>
+                &nbsp;&nbsp;&lt;button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#collapseOne"&gt;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Titolo<br>
+                &nbsp;&nbsp;&lt;/button&gt;<br>
+                &lt;/h2&gt;</code>
+            </div>
+            <p>Il bottone nell'header controlla l'apertura/chiusura del pannello.</p>
+
+            <h4 class="mt-4">4. Body (contenuto espandibile)</h4>
+            <div class="code-example">
+                <code>&lt;div id="collapseOne" class="accordion-collapse collapse show"&gt;<br>
+                &nbsp;&nbsp;&lt;div class="accordion-body"&gt;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Contenuto del pannello...<br>
+                &nbsp;&nbsp;&lt;/div&gt;<br>
+                &lt;/div&gt;</code>
+            </div>
+            <p>Il contenuto che appare quando il pannello è aperto. Usa <code>show</code> per renderlo visibile di default.</p>
+        </section>
+
+        <!-- Sezione: Attributi importanti -->
+        <section class="mb-5">
+            <h2 class="mb-3">Attributi Importanti</h2>
+            <div class="card">
+                <div class="card-body">
+                    <ul class="mb-0">
+                        <li><code>data-bs-toggle="collapse"</code> - Attiva il meccanismo di apertura/chiusura</li>
+                        <li><code>data-bs-target="#collapseOne"</code> - Indica quale pannello controllare (deve corrispondere all'ID del body)</li>
+                        <li><code>data-bs-parent="#accordionExample"</code> - Fa sì che si apra un solo pannello alla volta</li>
+                        <li><code>collapse show</code> - Il pannello inizia aperto</li>
+                        <li><code>collapse</code> (senza show) - Il pannello inizia chiuso</li>
+                        <li><code>collapsed</code> - Classe sul bottone quando il pannello è chiuso</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sezione: ID univoci -->
+        <section class="mb-5">
+            <h2 class="mb-3">Importanza degli ID Univoci</h2>
+            <div class="alert alert-warning">
+                <strong>Attenzione!</strong> Ogni pannello deve avere ID univoci:
+                <ul class="mb-0">
+                    <li>L'ID del collapse body (es. <code>collapseOne</code>)</li>
+                    <li>L'ID dell'header (es. <code>headingOne</code>)</li>
+                    <li>Il <code>data-bs-target</code> del bottone deve corrispondere all'ID del body</li>
+                </ul>
+                Se gli ID non sono univoci, l'accordion non funzionerà correttamente!
+            </div>
+        </section>
+
+        <!-- Sezione: Punti chiave -->
+        <section class="mb-5">
+            <h2 class="mb-3">Punti Chiave da Ricordare</h2>
+            <div class="alert alert-success">
+                <ul class="mb-0">
+                    <li>L'accordion è composto da un container e uno o più items (pannelli)</li>
+                    <li>Ogni item ha un header (cliccabile) e un body (contenuto espandibile)</li>
+                    <li>Usa <code>data-bs-toggle="collapse"</code> sul bottone</li>
+                    <li>L'ID del <code>data-bs-target</code> deve corrispondere all'ID del collapse</li>
+                    <li>Aggiungi <code>show</code> per aprire un pannello di default</li>
+                    <li>Il <code>data-bs-parent</code> fa sì che si apra un solo pannello alla volta</li>
+                    <li>Ogni ID deve essere univoco nella pagina</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Navigazione alle altre lezioni -->
+        <section class="mb-5">
+            <h2 class="mb-3">Navigazione Lezioni</h2>
+            <a href="button.html" class="btn btn-outline-secondary">&larr; Button</a>
+            <a href="utilities.html" class="btn btn-success">Utilities &rarr;</a>
+            <a href="index.html" class="btn btn-outline-secondary ms-2">Torna alla Home</a>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">Guida didattica a Bootstrap 5.3</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JavaScript da CDN (necessario per il funzionamento dell'accordion) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

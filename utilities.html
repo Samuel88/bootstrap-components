@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <!-- Metadati essenziali per la pagina -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utilities - Bootstrap 5.3</title>
+
+    <!-- Bootstrap 5.3 CSS da CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- File CSS personalizzato -->
+    <link href="style.css" rel="stylesheet">
+
+    <style>
+        /* Stili extra per visualizzare meglio gli esempi */
+        .demo-box {
+            background-color: #e9ecef;
+            border: 2px solid #6c757d;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .demo-box-primary {
+            background-color: #cfe2ff;
+            border: 2px solid #0d6efd;
+        }
+        .demo-box-success {
+            background-color: #d1e7dd;
+            border: 2px solid #198754;
+        }
+        .demo-box-warning {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+        }
+        .demo-box-danger {
+            background-color: #f8d7da;
+            border: 2px solid #dc3545;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar di navigazione -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Bootstrap Guida</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="navbar.html">Navbar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="button.html">Button</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="accordion.html">Accordion</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="utilities.html">Utilities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="icons.html">Icons</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenuto principale -->
+    <div class="container my-5">
+
+        <!-- Intestazione della pagina -->
+        <h1 class="mb-4">Utilities di Bootstrap</h1>
+
+        <p class="lead">
+            Le <strong>utility classes</strong> sono classi CSS pronte all'uso che ti permettono di modificare
+            rapidamente margin, padding, dimensioni, layout e molto altro senza scrivere CSS personalizzato.
+        </p>
+
+        <div class="alert alert-info mb-5">
+            <strong>Nota:</strong> Le utility di Bootstrap seguono una sintassi standardizzata e sono molto potenti.
+            Impararle ti farà risparmiare tempo e renderà il tuo codice più leggibile.
+        </div>
+
+        <!-- SEZIONE 1: MARGIN -->
+        <section class="mb-5">
+            <h2 class="mb-4">1. Margin (Margine Esterno)</h2>
+
+            <p>
+                Il <strong>margin</strong> è lo spazio esterno intorno a un elemento.
+                Bootstrap usa la lettera <code>m</code> per indicare il margin.
+            </p>
+
+            <h4 class="mt-4">Scala dei valori</h4>
+            <p>Bootstrap usa una scala da 0 a 5 per le dimensioni:</p>
+            <ul>
+                <li><code>m-0</code> = 0 (nessun margine)</li>
+                <li><code>m-1</code> = 0.25rem (4px)</li>
+                <li><code>m-2</code> = 0.5rem (8px)</li>
+                <li><code>m-3</code> = 1rem (16px)</li>
+                <li><code>m-4</code> = 1.5rem (24px)</li>
+                <li><code>m-5</code> = 3rem (48px)</li>
+            </ul>
+
+            <h4 class="mt-4">Esempi Pratici</h4>
+            <div class="example-box">
+                <!-- Margin su tutti i lati -->
+                <div class="demo-box demo-box-primary m-3">
+                    m-3 (margin su tutti i lati)
+                </div>
+
+                <!-- Margin top -->
+                <div class="demo-box demo-box-success mt-5">
+                    mt-5 (margin-top grande)
+                </div>
+
+                <!-- Margin bottom -->
+                <div class="demo-box demo-box-warning mb-4">
+                    mb-4 (margin-bottom)
+                </div>
+            </div>
+
+            <h4 class="mt-4">Direzioni specifiche</h4>
+            <div class="code-example">
+                <code>
+                    m-3 = margin su tutti i lati<br>
+                    mt-3 = margin-top (sopra)<br>
+                    mb-3 = margin-bottom (sotto)<br>
+                    ms-3 = margin-start (sinistra)<br>
+                    me-3 = margin-end (destra)<br>
+                    mx-3 = margin orizzontale (sinistra e destra)<br>
+                    my-3 = margin verticale (sopra e sotto)
+                </code>
+            </div>
+
+            <div class="alert alert-success mt-3">
+                <strong>Consiglio:</strong> Usa <code>mx-auto</code> per centrare orizzontalmente un elemento con larghezza definita!
+            </div>
+        </section>
+
+        <!-- SEZIONE 2: PADDING -->
+        <section class="mb-5">
+            <h2 class="mb-4">2. Padding (Margine Interno)</h2>
+
+            <p>
+                Il <strong>padding</strong> è lo spazio interno tra il bordo di un elemento e il suo contenuto.
+                Bootstrap usa la lettera <code>p</code> per indicare il padding.
+            </p>
+
+            <h4 class="mt-4">Esempi Pratici</h4>
+            <div class="example-box">
+                <!--
+                    PADDING
+                    Funziona esattamente come margin, ma usa 'p' invece di 'm'
+                -->
+
+                <!-- Padding su tutti i lati -->
+                <div class="demo-box demo-box-primary p-4">
+                    p-4 (padding interno grande)
+                </div>
+
+                <br>
+
+                <!-- Padding solo in alto e in basso -->
+                <div class="demo-box demo-box-success py-5 px-2">
+                    py-5 px-2 (padding verticale grande, orizzontale piccolo)
+                </div>
+            </div>
+
+            <div class="code-example mt-3">
+                <code>
+                    p-3 = padding su tutti i lati<br>
+                    pt-3 = padding-top<br>
+                    pb-3 = padding-bottom<br>
+                    ps-3 = padding-start (sinistra)<br>
+                    pe-3 = padding-end (destra)<br>
+                    px-3 = padding orizzontale<br>
+                    py-3 = padding verticale
+                </code>
+            </div>
+        </section>
+
+        <!-- SEZIONE 3: HEIGHT (Altezza) -->
+        <section class="mb-5">
+            <h2 class="mb-4">3. Height (Altezza)</h2>
+
+            <p>
+                Le utility di <strong>height</strong> permettono di impostare l'altezza di un elemento in percentuale rispetto al genitore.
+            </p>
+
+            <h4 class="mt-4">Valori disponibili</h4>
+            <ul>
+                <li><code>h-25</code> = 25% dell'altezza del genitore</li>
+                <li><code>h-50</code> = 50% dell'altezza del genitore</li>
+                <li><code>h-75</code> = 75% dell'altezza del genitore</li>
+                <li><code>h-100</code> = 100% dell'altezza del genitore</li>
+                <li><code>h-auto</code> = altezza automatica</li>
+            </ul>
+
+            <h4 class="mt-4">Esempio Pratico</h4>
+            <div class="example-box" style="height: 200px;">
+                <!-- Container con altezza fissa -->
+
+                <div class="d-inline-block demo-box demo-box-primary h-25" style="width: 100px;">
+                    h-25
+                </div>
+
+                <div class="d-inline-block demo-box demo-box-success h-50" style="width: 100px;">
+                    h-50
+                </div>
+
+                <div class="d-inline-block demo-box demo-box-warning h-75" style="width: 100px;">
+                    h-75
+                </div>
+
+                <div class="d-inline-block demo-box demo-box-danger h-100" style="width: 100px;">
+                    h-100
+                </div>
+            </div>
+
+            <div class="code-example mt-3">
+                <code>&lt;div class="h-50"&gt;Altezza al 50%&lt;/div&gt;</code>
+            </div>
+        </section>
+
+        <!-- SEZIONE 4: WIDTH (Larghezza) -->
+        <section class="mb-5">
+            <h2 class="mb-4">4. Width (Larghezza)</h2>
+
+            <p>
+                Le utility di <strong>width</strong> funzionano come quelle di height, ma per la larghezza.
+            </p>
+
+            <h4 class="mt-4">Valori disponibili</h4>
+            <ul>
+                <li><code>w-25</code> = 25% della larghezza del genitore</li>
+                <li><code>w-50</code> = 50% della larghezza del genitore</li>
+                <li><code>w-75</code> = 75% della larghezza del genitore</li>
+                <li><code>w-100</code> = 100% della larghezza del genitore</li>
+                <li><code>w-auto</code> = larghezza automatica</li>
+            </ul>
+
+            <h4 class="mt-4">Esempi Pratici</h4>
+            <div class="example-box">
+                <!--
+                    WIDTH (larghezza)
+                    Utile per controllare quanto spazio occupa un elemento
+                -->
+
+                <div class="demo-box demo-box-primary w-25 mb-2">
+                    w-25 (25% di larghezza)
+                </div>
+
+                <div class="demo-box demo-box-success w-50 mb-2">
+                    w-50 (50% di larghezza)
+                </div>
+
+                <div class="demo-box demo-box-warning w-75 mb-2">
+                    w-75 (75% di larghezza)
+                </div>
+
+                <div class="demo-box demo-box-danger w-100">
+                    w-100 (100% di larghezza)
+                </div>
+            </div>
+
+            <div class="code-example mt-3">
+                <code>&lt;div class="w-75"&gt;Larghezza al 75%&lt;/div&gt;</code>
+            </div>
+        </section>
+
+        <!-- SEZIONE 5: FLEXBOX -->
+        <section class="mb-5">
+            <h2 class="mb-4">5. Flexbox (Layout Flessibile)</h2>
+
+            <p>
+                <strong>Flexbox</strong> è un potente sistema di layout CSS. Bootstrap fornisce utility per usarlo facilmente.
+                È perfetto per allineare elementi, distribuire spazio e creare layout responsive.
+            </p>
+
+            <h4 class="mt-4">Display Flex</h4>
+            <p>Per attivare flexbox su un elemento, usa <code>d-flex</code>:</p>
+            <div class="example-box">
+                <!--
+                    d-flex attiva il flexbox
+                    Gli elementi figli si dispongono in riga (row) di default
+                -->
+                <div class="d-flex bg-light p-3 gap-2">
+                    <div class="demo-box demo-box-primary">Item 1</div>
+                    <div class="demo-box demo-box-success">Item 2</div>
+                    <div class="demo-box demo-box-warning">Item 3</div>
+                </div>
+            </div>
+            <div class="code-example mt-3">
+                <code>&lt;div class="d-flex"&gt;...&lt;/div&gt;</code>
+            </div>
+
+            <h4 class="mt-4">Justify Content (Allineamento Orizzontale)</h4>
+            <p>Controlla come gli elementi sono distribuiti orizzontalmente:</p>
+
+            <!-- Start (sinistra) -->
+            <p class="mt-3 mb-2"><strong>justify-content-start</strong> (allinea a sinistra):</p>
+            <div class="example-box">
+                <div class="d-flex justify-content-start bg-light p-3 gap-2">
+                    <div class="demo-box demo-box-primary">A</div>
+                    <div class="demo-box demo-box-success">B</div>
+                    <div class="demo-box demo-box-warning">C</div>
+                </div>
+            </div>
+
+            <!-- Center (centro) -->
+            <p class="mt-3 mb-2"><strong>justify-content-center</strong> (centra):</p>
+            <div class="example-box">
+                <div class="d-flex justify-content-center bg-light p-3 gap-2">
+                    <div class="demo-box demo-box-primary">A</div>
+                    <div class="demo-box demo-box-success">B</div>
+                    <div class="demo-box demo-box-warning">C</div>
+                </div>
+            </div>
+
+            <!-- End (destra) -->
+            <p class="mt-3 mb-2"><strong>justify-content-end</strong> (allinea a destra):</p>
+            <div class="example-box">
+                <div class="d-flex justify-content-end bg-light p-3 gap-2">
+                    <div class="demo-box demo-box-primary">A</div>
+                    <div class="demo-box demo-box-success">B</div>
+                    <div class="demo-box demo-box-warning">C</div>
+                </div>
+            </div>
+
+            <!-- Between (spazio distribuito) -->
+            <p class="mt-3 mb-2"><strong>justify-content-between</strong> (spazio tra gli elementi):</p>
+            <div class="example-box">
+                <div class="d-flex justify-content-between bg-light p-3">
+                    <div class="demo-box demo-box-primary">A</div>
+                    <div class="demo-box demo-box-success">B</div>
+                    <div class="demo-box demo-box-warning">C</div>
+                </div>
+            </div>
+
+            <!-- Around (spazio intorno) -->
+            <p class="mt-3 mb-2"><strong>justify-content-around</strong> (spazio intorno agli elementi):</p>
+            <div class="example-box">
+                <div class="d-flex justify-content-around bg-light p-3">
+                    <div class="demo-box demo-box-primary">A</div>
+                    <div class="demo-box demo-box-success">B</div>
+                    <div class="demo-box demo-box-warning">C</div>
+                </div>
+            </div>
+
+            <h4 class="mt-5">Align Items (Allineamento Verticale)</h4>
+            <p>Controlla come gli elementi sono allineati verticalmente:</p>
+
+            <!-- Start (alto) -->
+            <p class="mt-3 mb-2"><strong>align-items-start</strong> (allinea in alto):</p>
+            <div class="example-box">
+                <div class="d-flex align-items-start bg-light p-3 gap-2" style="height: 150px;">
+                    <div class="demo-box demo-box-primary">A</div>
+                    <div class="demo-box demo-box-success">B</div>
+                    <div class="demo-box demo-box-warning">C</div>
+                </div>
+            </div>
+
+            <!-- Center (centro) -->
+            <p class="mt-3 mb-2"><strong>align-items-center</strong> (centra verticalmente):</p>
+            <div class="example-box">
+                <div class="d-flex align-items-center bg-light p-3 gap-2" style="height: 150px;">
+                    <div class="demo-box demo-box-primary">A</div>
+                    <div class="demo-box demo-box-success">B</div>
+                    <div class="demo-box demo-box-warning">C</div>
+                </div>
+            </div>
+
+            <!-- End (basso) -->
+            <p class="mt-3 mb-2"><strong>align-items-end</strong> (allinea in basso):</p>
+            <div class="example-box">
+                <div class="d-flex align-items-end bg-light p-3 gap-2" style="height: 150px;">
+                    <div class="demo-box demo-box-primary">A</div>
+                    <div class="demo-box demo-box-success">B</div>
+                    <div class="demo-box demo-box-warning">C</div>
+                </div>
+            </div>
+
+            <h4 class="mt-5">Flex Direction (Direzione)</h4>
+            <p>Controlla la direzione in cui sono disposti gli elementi:</p>
+
+            <!-- Row (riga - default) -->
+            <p class="mt-3 mb-2"><strong>flex-row</strong> (riga, orizzontale - default):</p>
+            <div class="example-box">
+                <div class="d-flex flex-row bg-light p-3 gap-2">
+                    <div class="demo-box demo-box-primary">1</div>
+                    <div class="demo-box demo-box-success">2</div>
+                    <div class="demo-box demo-box-warning">3</div>
+                </div>
+            </div>
+
+            <!-- Column (colonna) -->
+            <p class="mt-3 mb-2"><strong>flex-column</strong> (colonna, verticale):</p>
+            <div class="example-box">
+                <div class="d-flex flex-column bg-light p-3 gap-2">
+                    <div class="demo-box demo-box-primary">1</div>
+                    <div class="demo-box demo-box-success">2</div>
+                    <div class="demo-box demo-box-warning">3</div>
+                </div>
+            </div>
+
+            <h4 class="mt-5">Combinazioni Utili</h4>
+            <p>Puoi combinare più classi flex per layout complessi:</p>
+
+            <p class="mt-3 mb-2"><strong>Centrare completamente</strong> (orizzontalmente e verticalmente):</p>
+            <div class="example-box">
+                <!--
+                    COMBO: centrare un elemento sia orizzontalmente che verticalmente
+                    d-flex = attiva flexbox
+                    justify-content-center = centra orizzontalmente
+                    align-items-center = centra verticalmente
+                -->
+                <div class="d-flex justify-content-center align-items-center bg-light p-3" style="height: 150px;">
+                    <div class="demo-box demo-box-primary">Centrato!</div>
+                </div>
+            </div>
+            <div class="code-example mt-3">
+                <code>&lt;div class="d-flex justify-content-center align-items-center"&gt;</code>
+            </div>
+        </section>
+
+        <!-- Sezione: Punti chiave -->
+        <section class="mb-5">
+            <h2 class="mb-3">Punti Chiave da Ricordare</h2>
+            <div class="alert alert-success">
+                <ul class="mb-0">
+                    <li><strong>Margin:</strong> usa <code>m</code> + direzione + valore (es. <code>mt-3</code>)</li>
+                    <li><strong>Padding:</strong> usa <code>p</code> + direzione + valore (es. <code>pb-4</code>)</li>
+                    <li><strong>Height:</strong> usa <code>h-25</code>, <code>h-50</code>, <code>h-75</code>, <code>h-100</code></li>
+                    <li><strong>Width:</strong> usa <code>w-25</code>, <code>w-50</code>, <code>w-75</code>, <code>w-100</code></li>
+                    <li><strong>Flexbox:</strong> attiva con <code>d-flex</code>, poi usa <code>justify-content-*</code> e <code>align-items-*</code></li>
+                    <li>Le utility ti fanno risparmiare tempo e rendono il codice più leggibile</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Riepilogo rapido -->
+        <section class="mb-5">
+            <h2 class="mb-3">Cheat Sheet (Promemoria Rapido)</h2>
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Spaziatura</h5>
+                            <ul>
+                                <li><code>m/p-0</code> a <code>m/p-5</code></li>
+                                <li><code>mt/pt, mb/pb, ms/ps, me/pe</code></li>
+                                <li><code>mx/px, my/py</code></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Dimensioni</h5>
+                            <ul>
+                                <li><code>w-25, w-50, w-75, w-100</code></li>
+                                <li><code>h-25, h-50, h-75, h-100</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <h5>Flexbox</h5>
+                            <ul class="mb-0">
+                                <li><code>d-flex</code></li>
+                                <li><code>justify-content-start/center/end/between/around</code></li>
+                                <li><code>align-items-start/center/end</code></li>
+                                <li><code>flex-row/flex-column</code></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigazione alle altre lezioni -->
+        <section class="mb-5">
+            <h2 class="mb-3">Navigazione Lezioni</h2>
+            <a href="accordion.html" class="btn btn-outline-secondary">&larr; Accordion</a>
+            <a href="index.html" class="btn btn-primary">Torna alla Home</a>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">Guida didattica a Bootstrap 5.3</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JavaScript da CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

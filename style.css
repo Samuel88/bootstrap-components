@@ -1,0 +1,36 @@
+/* File CSS personalizzato per la guida Bootstrap */
+
+/* Stile per le card dei componenti */
+.component-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.component-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* Sezione hero principale */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 60px 0;
+}
+
+/* Stile per il codice di esempio */
+.code-example {
+    background-color: #f8f9fa;
+    border-left: 4px solid #007bff;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 20px 0;
+}
+
+/* Box per contenere gli esempi visivi */
+.example-box {
+    border: 2px dashed #dee2e6;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 5px;
+}

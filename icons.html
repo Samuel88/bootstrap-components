@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <!-- Metadati essenziali per la pagina -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Icons - Bootstrap 5.3</title>
+
+    <!-- Bootstrap 5.3 CSS da CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons CSS da CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <!-- File CSS personalizzato -->
+    <link href="style.css" rel="stylesheet">
+
+    <style>
+        /* Stili per la griglia di icone */
+        .icon-demo {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .icon-demo:hover {
+            background-color: #f8f9fa;
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .icon-demo i {
+            display: block;
+            margin-bottom: 10px;
+        }
+        .icon-name {
+            font-size: 0.85rem;
+            color: #6c757d;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar di navigazione -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Bootstrap Guida</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="navbar.html">Navbar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="button.html">Button</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="accordion.html">Accordion</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="utilities.html">Utilities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="icons.html">Icons</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenuto principale -->
+    <div class="container my-5">
+
+        <!-- Intestazione della pagina -->
+        <h1 class="mb-4">Bootstrap Icons</h1>
+
+        <p class="lead">
+            <strong>Bootstrap Icons</strong> è la libreria ufficiale di icone per Bootstrap.
+            Contiene oltre 1.800 icone gratuite che puoi usare nei tuoi progetti.
+        </p>
+
+        <!-- Sezione: Introduzione -->
+        <section class="mb-5">
+            <h2 class="mb-3">Cos'è Bootstrap Icons?</h2>
+            <p>
+                Bootstrap Icons è una collezione di icone SVG di alta qualità, progettate per funzionare
+                perfettamente con Bootstrap. Le icone sono gratuite, open-source e facili da usare.
+            </p>
+            <div class="alert alert-info">
+                <strong>Vantaggi:</strong> Le icone sono vettoriali (SVG), quindi mantengono sempre
+                la qualità perfetta a qualsiasi dimensione. Sono anche facilmente personalizzabili con CSS.
+            </div>
+        </section>
+
+        <!-- Sezione: Come includere Bootstrap Icons -->
+        <section class="mb-5">
+            <h2 class="mb-3">Come Includere Bootstrap Icons</h2>
+            <p>Per usare Bootstrap Icons, aggiungi questo link CDN nel tag <code>&lt;head&gt;</code> della tua pagina HTML:</p>
+
+            <div class="code-example">
+                <code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"&gt;</code>
+            </div>
+
+            <p class="mt-3">Una volta incluso il CDN, puoi usare le icone nel tuo HTML.</p>
+        </section>
+
+        <!-- Sezione: Come usare le icone -->
+        <section class="mb-5">
+            <h2 class="mb-3">Come Usare le Icone</h2>
+
+            <p>Per aggiungere un'icona, usa il tag <code>&lt;i&gt;</code> con due classi:</p>
+            <ul>
+                <li><code>bi</code> - classe base obbligatoria</li>
+                <li><code>bi-nome-icona</code> - nome specifico dell'icona</li>
+            </ul>
+
+            <h4 class="mt-4">Esempio base</h4>
+            <div class="example-box">
+                <!--
+                    STRUTTURA BASE DI UN'ICONA
+                    <i class="bi bi-nome-icona"></i>
+                    - 'bi' è la classe base (obbligatoria)
+                    - 'bi-nome-icona' è il nome specifico dell'icona che vuoi mostrare
+                -->
+
+                <!-- Icona di una casa -->
+                <i class="bi bi-house" style="font-size: 2rem;"></i>
+
+                <!-- Icona di un cuore -->
+                <i class="bi bi-heart" style="font-size: 2rem; color: red;"></i>
+
+                <!-- Icona di una stella -->
+                <i class="bi bi-star-fill" style="font-size: 2rem; color: gold;"></i>
+            </div>
+
+            <div class="code-example mt-3">
+                <code>&lt;i class="bi bi-house"&gt;&lt;/i&gt;<br>
+                &lt;i class="bi bi-heart"&gt;&lt;/i&gt;<br>
+                &lt;i class="bi bi-star-fill"&gt;&lt;/i&gt;</code>
+            </div>
+        </section>
+
+        <!-- Sezione: Dimensionamento -->
+        <section class="mb-5">
+            <h2 class="mb-3">Dimensionamento delle Icone</h2>
+
+            <p>
+                Puoi cambiare la dimensione delle icone usando <code>font-size</code> in CSS o
+                le utility classes di Bootstrap.
+            </p>
+
+            <h4 class="mt-4">Usando font-size</h4>
+            <div class="example-box">
+                <!--
+                    DIMENSIONAMENTO CON FONT-SIZE
+                    Le icone Bootstrap sono basate su font, quindi puoi
+                    controllare la dimensione con font-size
+                -->
+
+                <!-- Icona piccola -->
+                <i class="bi bi-star-fill" style="font-size: 1rem; color: #ffc107;"></i>
+
+                <!-- Icona media -->
+                <i class="bi bi-star-fill" style="font-size: 2rem; color: #ffc107;"></i>
+
+                <!-- Icona grande -->
+                <i class="bi bi-star-fill" style="font-size: 3rem; color: #ffc107;"></i>
+
+                <!-- Icona molto grande -->
+                <i class="bi bi-star-fill" style="font-size: 4rem; color: #ffc107;"></i>
+            </div>
+
+            <div class="code-example mt-3">
+                <code>&lt;i class="bi bi-star-fill" style="font-size: 1rem;"&gt;&lt;/i&gt;<br>
+                &lt;i class="bi bi-star-fill" style="font-size: 2rem;"&gt;&lt;/i&gt;<br>
+                &lt;i class="bi bi-star-fill" style="font-size: 3rem;"&gt;&lt;/i&gt;</code>
+            </div>
+
+            <h4 class="mt-4">Usando utility classes di Bootstrap</h4>
+            <div class="example-box">
+                <!-- Usa le classi fs-* (font-size) di Bootstrap -->
+                <i class="bi bi-heart-fill fs-1 text-danger"></i>
+                <i class="bi bi-heart-fill fs-2 text-danger"></i>
+                <i class="bi bi-heart-fill fs-3 text-danger"></i>
+                <i class="bi bi-heart-fill fs-4 text-danger"></i>
+            </div>
+
+            <div class="code-example mt-3">
+                <code>&lt;i class="bi bi-heart-fill fs-1"&gt;&lt;/i&gt;<br>
+                &lt;i class="bi bi-heart-fill fs-2"&gt;&lt;/i&gt;</code>
+            </div>
+        </section>
+
+        <!-- Sezione: Colorazione -->
+        <section class="mb-5">
+            <h2 class="mb-3">Colorazione delle Icone</h2>
+
+            <p>
+                Puoi colorare le icone usando <code>color</code> in CSS o le utility classes
+                di Bootstrap come <code>text-primary</code>, <code>text-success</code>, ecc.
+            </p>
+
+            <div class="example-box">
+                <!--
+                    COLORAZIONE DELLE ICONE
+                    Usa 'color' CSS o le classi text-* di Bootstrap
+                -->
+
+                <i class="bi bi-circle-fill text-primary" style="font-size: 2rem;"></i>
+                <i class="bi bi-circle-fill text-secondary" style="font-size: 2rem;"></i>
+                <i class="bi bi-circle-fill text-success" style="font-size: 2rem;"></i>
+                <i class="bi bi-circle-fill text-danger" style="font-size: 2rem;"></i>
+                <i class="bi bi-circle-fill text-warning" style="font-size: 2rem;"></i>
+                <i class="bi bi-circle-fill text-info" style="font-size: 2rem;"></i>
+                <i class="bi bi-circle-fill text-dark" style="font-size: 2rem;"></i>
+            </div>
+
+            <div class="code-example mt-3">
+                <code>&lt;i class="bi bi-circle-fill text-primary"&gt;&lt;/i&gt;<br>
+                &lt;i class="bi bi-circle-fill text-success"&gt;&lt;/i&gt;<br>
+                &lt;i class="bi bi-circle-fill text-danger"&gt;&lt;/i&gt;</code>
+            </div>
+        </section>
+
+        <!-- Sezione: Icone nei bottoni -->
+        <section class="mb-5">
+            <h2 class="mb-3">Icone nei Bottoni</h2>
+
+            <p>Le icone sono perfette per rendere i bottoni più espressivi e facili da capire.</p>
+
+            <div class="example-box">
+                <!--
+                    ICONE NEI BOTTONI
+                    Combina icone e testo per bottoni più chiari
+                -->
+
+                <!-- Bottone con icona a sinistra del testo -->
+                <button type="button" class="btn btn-primary">
+                    <i class="bi bi-download"></i> Scarica
+                </button>
+
+                <!-- Bottone con icona a destra del testo -->
+                <button type="button" class="btn btn-success">
+                    Salva <i class="bi bi-check-circle"></i>
+                </button>
+
+                <!-- Bottone con solo icona -->
+                <button type="button" class="btn btn-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+
+                <!-- Bottone con icona -->
+                <button type="button" class="btn btn-warning">
+                    <i class="bi bi-pencil"></i> Modifica
+                </button>
+
+                <!-- Bottone outline con icona -->
+                <button type="button" class="btn btn-outline-info">
+                    <i class="bi bi-search"></i> Cerca
+                </button>
+            </div>
+
+            <div class="code-example mt-3">
+                <code>&lt;button class="btn btn-primary"&gt;<br>
+                &nbsp;&nbsp;&lt;i class="bi bi-download"&gt;&lt;/i&gt; Scarica<br>
+                &lt;/button&gt;</code>
+            </div>
+        </section>
+
+        <!-- Sezione: Icone con testo -->
+        <section class="mb-5">
+            <h2 class="mb-3">Icone con Testo</h2>
+
+            <p>Puoi combinare icone e testo per creare elementi informativi più chiari.</p>
+
+            <div class="example-box">
+                <!-- Liste con icone -->
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        <strong>Completato:</strong> Il tuo profilo è completo
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-exclamation-triangle-fill text-warning"></i>
+                        <strong>Attenzione:</strong> Verifica il tuo indirizzo email
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-x-circle-fill text-danger"></i>
+                        <strong>Errore:</strong> Password non corretta
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-info-circle-fill text-info"></i>
+                        <strong>Info:</strong> Nuove funzionalità disponibili
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Sezione: Griglia di icone popolari -->
+        <section class="mb-5">
+            <h2 class="mb-3">Icone Popolari per Categoria</h2>
+
+            <!-- Navigazione -->
+            <h4 class="mt-4 mb-3">Navigazione</h4>
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-house-door fs-1 text-primary"></i>
+                        <div class="icon-name">bi-house-door</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-arrow-left fs-1 text-primary"></i>
+                        <div class="icon-name">bi-arrow-left</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-arrow-right fs-1 text-primary"></i>
+                        <div class="icon-name">bi-arrow-right</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-list fs-1 text-primary"></i>
+                        <div class="icon-name">bi-list</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media -->
+            <h4 class="mt-4 mb-3">Social Media</h4>
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-facebook fs-1" style="color: #1877f2;"></i>
+                        <div class="icon-name">bi-facebook</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-instagram fs-1" style="color: #e4405f;"></i>
+                        <div class="icon-name">bi-instagram</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-github fs-1 text-dark"></i>
+                        <div class="icon-name">bi-github</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-linkedin fs-1" style="color: #0a66c2;"></i>
+                        <div class="icon-name">bi-linkedin</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Azioni -->
+            <h4 class="mt-4 mb-3">Azioni</h4>
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-pencil fs-1 text-warning"></i>
+                        <div class="icon-name">bi-pencil</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-trash fs-1 text-danger"></i>
+                        <div class="icon-name">bi-trash</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-search fs-1 text-info"></i>
+                        <div class="icon-name">bi-search</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-plus-circle fs-1 text-success"></i>
+                        <div class="icon-name">bi-plus-circle</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-download fs-1 text-primary"></i>
+                        <div class="icon-name">bi-download</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-upload fs-1 text-primary"></i>
+                        <div class="icon-name">bi-upload</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-save fs-1 text-success"></i>
+                        <div class="icon-name">bi-save</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stati e Notifiche -->
+            <h4 class="mt-4 mb-3">Stati e Notifiche</h4>
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-check-circle-fill fs-1 text-success"></i>
+                        <div class="icon-name">bi-check-circle-fill</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-x-circle-fill fs-1 text-danger"></i>
+                        <div class="icon-name">bi-x-circle-fill</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-exclamation-triangle-fill fs-1 text-warning"></i>
+                        <div class="icon-name">bi-exclamation-triangle-fill</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-info-circle-fill fs-1 text-info"></i>
+                        <div class="icon-name">bi-info-circle-fill</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-bell-fill fs-1 text-primary"></i>
+                        <div class="icon-name">bi-bell-fill</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comunicazione -->
+            <h4 class="mt-4 mb-3">Comunicazione</h4>
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-envelope fs-1 text-primary"></i>
+                        <div class="icon-name">bi-envelope</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-telephone fs-1 text-success"></i>
+                        <div class="icon-name">bi-telephone</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-chat-dots fs-1 text-info"></i>
+                        <div class="icon-name">bi-chat-dots</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="icon-demo">
+                        <i class="bi bi-person-circle fs-1 text-secondary"></i>
+                        <div class="icon-name">bi-person-circle</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sezione: Punti chiave -->
+        <section class="mb-5">
+            <h2 class="mb-3">Punti Chiave da Ricordare</h2>
+            <div class="alert alert-success">
+                <ul class="mb-0">
+                    <li>Includi il CDN di Bootstrap Icons nel <code>&lt;head&gt;</code></li>
+                    <li>Usa sempre la classe <code>bi</code> insieme a <code>bi-nome-icona</code></li>
+                    <li>Dimensiona le icone con <code>font-size</code> o classi <code>fs-*</code></li>
+                    <li>Colora le icone con <code>color</code> CSS o classi <code>text-*</code></li>
+                    <li>Le icone funzionano benissimo nei bottoni e accanto al testo</li>
+                    <li>Visita <a href="https://icons.getbootstrap.com/" target="_blank" class="alert-link">icons.getbootstrap.com</a> per vedere tutte le 1800+ icone disponibili</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Navigazione alle altre lezioni -->
+        <section class="mb-5">
+            <h2 class="mb-3">Navigazione Lezioni</h2>
+            <a href="utilities.html" class="btn btn-outline-secondary">&larr; Utilities</a>
+            <a href="index.html" class="btn btn-primary">Torna alla Home</a>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">Guida didattica a Bootstrap 5.3</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JavaScript da CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
